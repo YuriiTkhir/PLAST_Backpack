@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог таборів — Пластовий наплічник</title>
+  <meta name="description" content="Каталог пластових таборів, теренівок, зимових вишколів і сплавів із фільтрами за сезоном, уладом і складністю.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Каталог таборів і мандрівок — Пластовий наплічник">
+  <meta property="og:description" content="Обери пластовий табір за сезоном та складністю і перейди до формування спорядження.">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <script>
+    try {
+      var t = localStorage.getItem('plast_theme');
+      var dark = t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    } catch (e) {}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="site-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="./index.html" class="flex items-center gap-2.5 font-display font-extrabold text-lg text-main shrink-0">
+        <img src="./assets/img/favicon.svg" alt="Логотип Пластовий наплічник" class="w-9 h-9">
+        <span>Пластовий <span class="text-gold-accent">наплічник</span></span>
+      </a>
+      <nav aria-label="Головна навігація" class="hidden md:flex items-center gap-1.5 text-sm font-semibold">
+        <a data-nav href="./index.html" class="nav-link">Головна</a>
+        <a data-nav href="./builder.html" class="nav-link">Конструктор</a>
+        <a data-nav href="./camps.html" class="nav-link">Табори</a>
+        <a data-nav href="./safety.html" class="nav-link">Безпека</a>
+        <a data-nav href="./contacts.html" class="nav-link">Контакти</a>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" class="theme-switch" aria-label="Перемкнути тему оформлення" aria-pressed="false">
+          <span class="theme-switch-thumb">
+            <svg id="theme-icon-sun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+            <svg id="theme-icon-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+          </span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Відкрити меню" aria-expanded="false" class="md:hidden p-2 rounded-xl surface-soft">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" aria-label="Мобільна навігація" class="hidden md:hidden border-t border-theme px-4 py-3 space-y-1 text-sm font-semibold">
+      <a data-nav href="./index.html" class="nav-link block">Головна</a>
+      <a data-nav href="./builder.html" class="nav-link block">Конструктор</a>
+      <a data-nav href="./camps.html" class="nav-link block">Табори</a>
+      <a data-nav href="./safety.html" class="nav-link block">Безпека</a>
+      <a data-nav href="./contacts.html" class="nav-link block">Контакти</a>
+    </nav>
+  </header>
+
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <section class="hero-surface rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+      <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold mb-2">⛺ Карпати · Дністер · Розточчя</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold">Каталог таборів і мандрівок</h1>
+      <p class="text-emerald-100/90 mt-1 text-sm sm:text-base max-w-2xl">Фільтруй за сезоном, уладом і складністю, переглядай програму у вікні та одразу переходь до формування наплічника.</p>
+    </section>
+
+    <section class="surface-card rounded-2xl p-5 grid sm:grid-cols-2 lg:grid-cols-6 gap-3">
+      <input id="filter-search" type="search" placeholder="Пошук назви чи місця…" aria-label="Пошук табору"
+        class="form-control lg:col-span-2 rounded-xl px-3 py-2 text-sm">
+      <select id="filter-type" aria-label="Тип виїзду" class="form-control rounded-xl px-3 py-2 text-sm">
+        <option value="all">Усі типи</option>
+        <option value="summer_camp">Наметовий табір</option>
+        <option value="two_day_hike">Теренівка</option>
+        <option value="winter_trip">Зимовий вишкіл</option>
+        <option value="water_rafting">Водний сплав</option>
+      </select>
+      <select id="filter-season" aria-label="Сезон" class="form-control rounded-xl px-3 py-2 text-sm">
+        <option value="all">Усі сезони</option>
+        <option value="spring">Весна</option>
+        <option value="summer">Літо</option>
+        <option value="autumn">Осінь</option>
+        <option value="winter">Зима</option>
+      </select>
+      <select id="filter-ulad" aria-label="Улад" class="form-control rounded-xl px-3 py-2 text-sm">
+        <option value="all">Усі улади</option>
+        <option value="upn">Новацтво</option>
+        <option value="upy">Юнацтво</option>
+        <option value="usp">УСП</option>
+      </select>
+      <select id="filter-difficulty" aria-label="Складність" class="form-control rounded-xl px-3 py-2 text-sm">
+        <option value="all">Будь-яка складність</option>
+        <option value="easy">Легка</option>
+        <option value="medium">Середня</option>
+        <option value="hard">Складна</option>
+      </select>
+      <div class="sm:col-span-2 lg:col-span-6 flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-theme">
+        <span id="camps-count" class="text-xs font-bold text-sub"></span>
+        <div class="flex items-center gap-2">
+          <select id="filter-sort" aria-label="Сортування" class="form-control rounded-xl px-3 py-1.5 text-xs">
+            <option value="default">За замовчуванням</option>
+            <option value="price_asc">Дешевші спочатку</option>
+            <option value="price_desc">Дорожчі спочатку</option>
+            <option value="days_asc">Коротші спочатку</option>
+          </select>
+          <button id="btn-reset-filters" type="button" class="px-3 py-1.5 rounded-xl surface-soft text-xs font-bold hover:opacity-80">Скинути фільтри</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="camps-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <p id="camps-empty" class="hidden text-center py-12 text-muted">За вибраними параметрами таборів не знайдено.</p>
+  </main>
+
+  <div id="camp-modal" role="dialog" aria-modal="true" aria-hidden="true" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div id="modal-backdrop" class="absolute inset-0 bg-black/65 backdrop-blur-sm"></div>
+    <div class="surface-card relative z-10 w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto animate-fade-in">
+      <button id="modal-close" type="button" aria-label="Закрити вікно" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/50 hover:bg-black/75 text-white font-bold">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer z-10 mt-16">
+    <svg class="block w-full h-10 -mt-10 pointer-events-none" viewBox="0 0 1440 80" preserveAspectRatio="none" style="color: var(--bg-footer);">
+      <path fill="currentColor" d="M0 78 L180 28 L350 62 L520 18 L720 56 L920 14 L1100 54 L1280 26 L1440 60 V80 H0 Z"/>
+    </svg>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p><strong class="text-white">Пластовий наплічник</strong> — навчальний MVP-проєкт (2026).</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="./index.html">Головна</a>
+        <a href="./builder.html">Конструктор</a>
+        <a href="./safety.html">Безпека</a>
+        <a href="./contacts.html">Контакти</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/bg-decor.js" defer></script>
+  <script src="./assets/js/app.js" defer></script>
+  <script src="./assets/js/camps.js" defer></script>
+</body>
+</html>

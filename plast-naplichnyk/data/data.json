@@ -1,0 +1,193 @@
+{
+  "categories": [
+    { "id": "shelter", "label": "Таборування та сон", "color": "#2f5233" },
+    { "id": "clothes", "label": "Одяг та взуття", "color": "#d4a017" },
+    { "id": "kitchen", "label": "Їжа та кухня", "color": "#3d7a80" },
+    { "id": "safety", "label": "Аптечка та безпека", "color": "#c84b31" },
+    { "id": "docs", "label": "Пластове й документи", "color": "#6b5b95" },
+    { "id": "personal", "label": "Гігієна та дрібниці", "color": "#5f8575" }
+  ],
+  "ulads": [
+    {
+      "id": "upn",
+      "name": "Новацтво (УПН, 6–11 років)",
+      "defaultBodyWeight": 30,
+      "weightRatio": 0.13,
+      "maxKg": 5.5,
+      "tip": "Для новацтва рекомендована вага наплічника — до 10–13% маси тіла (бажано до 5 кг). Важкі речі (намет, казанок) несуть виховники або транспорт."
+    },
+    {
+      "id": "upy",
+      "name": "Юнацтво (УПЮ, 11–18 років)",
+      "defaultBodyWeight": 55,
+      "weightRatio": 0.16,
+      "maxKg": 12,
+      "tip": "Для юнацтва оптимальна вага — до 15–16% маси тіла. Обов’язково перевірте затяжку поясного ременя перед виходом на маршрут."
+    },
+    {
+      "id": "usp",
+      "name": "Старшопластунство (УСП, 18+ років)",
+      "defaultBodyWeight": 72,
+      "weightRatio": 0.2,
+      "maxKg": 18,
+      "tip": "Досвідчений старшопластун може нести до 20% ваги тіла. У багатоденній мандрівці оптимізуйте вагу сну й кухні."
+    }
+  ],
+  "tripTypes": [
+    { "id": "summer_camp", "label": "Літній наметовий табір", "defaultDays": 7 },
+    { "id": "two_day_hike", "label": "2-денна теренівка / мандрівка", "defaultDays": 2 },
+    { "id": "winter_trip", "label": "Зимовий вишкіл / мандрівка", "defaultDays": 3 },
+    { "id": "water_rafting", "label": "Водний сплав / байдарки", "defaultDays": 4 }
+  ],
+  "gear": [
+    { "id": "pack_60", "name": "Туристичний наплічник (45–65 л)", "category": "shelter", "weightG": 1600, "priceUah": 2800, "perDay": false, "essential": true, "trips": ["summer_camp", "two_day_hike", "winter_trip", "water_rafting"], "ulads": "all", "note": "Із поясним ременем та рейнкавером" },
+    { "id": "sleeping_bag_summer", "name": "Спальний мішок (+5…+10 °C)", "category": "shelter", "weightG": 1050, "priceUah": 1650, "perDay": false, "essential": true, "trips": ["summer_camp", "two_day_hike", "water_rafting"], "ulads": "all", "note": "Для літа й теплої осені" },
+    { "id": "sleeping_bag_winter", "name": "Спальний мішок зимовий (-10 °C)", "category": "shelter", "weightG": 1850, "priceUah": 3400, "perDay": false, "essential": true, "trips": ["winter_trip"], "ulads": ["upy", "usp"], "note": "Комфортна температура за прогнозом" },
+    { "id": "karimat", "name": "Каримат (пінка / ізомат)", "category": "shelter", "weightG": 420, "priceUah": 520, "perDay": false, "essential": true, "trips": ["summer_camp", "two_day_hike", "winter_trip", "water_rafting"], "ulads": "all", "note": "Кріпиться всередині або щільно ззовні" },
+    { "id": "tent_share", "name": "Частина намету (одна людина)", "category": "shelter", "weightG": 1100, "priceUah": 2200, "perDay": false, "essential": false, "trips": ["summer_camp", "two_day_hike", "water_rafting"], "ulads": ["upy", "usp"], "note": "Розподіл ваги на групу" },
+    { "id": "sitpad", "name": "Туристична сидушка (хоба)", "category": "shelter", "weightG": 90, "priceUah": 140, "perDay": false, "essential": false, "trips": ["summer_camp", "two_day_hike", "winter_trip", "water_rafting"], "ulads": "all", "note": "На ватрах і привалах" },
+    { "id": "drybag", "name": "Гермомішок (20–30 л)", "category": "shelter", "weightG": 240, "priceUah": 680, "perDay": false, "essential": true, "trips": ["water_rafting"], "ulads": "all", "note": "Захист одягу та спальника від води" },
+
+    { "id": "plast_uniform", "name": "Пластовий однострій (сорочка + хустина)", "category": "docs", "weightG": 380, "priceUah": 1450, "perDay": false, "essential": true, "trips": ["summer_camp", "two_day_hike", "winter_trip", "water_rafting"], "ulads": "all", "note": "На відкриття, ватру й урочисті збірки" },
+    { "id": "docs_pack", "name": "Документи, меддовідка, кошти в пакеті", "category": "docs", "weightG": 80, "priceUah": 0, "perDay": false, "essential": true, "trips": ["summer_camp", "two_day_hike", "winter_trip", "water_rafting"], "ulads": "all", "note": "У герметичному зіп-пакеті" },
+    { "id": "notebook_pen", "name": "Пластовий нотатник та олівець", "category": "docs", "weightG": 150, "priceUah": 120, "perDay": false, "essential": false, "trips": ["summer_camp", "two_day_hike", "winter_trip"], "ulads": "all", "note": "Для гутірок і таборових пісень" },
+    { "id": "compass_map", "name": "Компас та карта району", "category": "docs", "weightG": 110, "priceUah": 390, "perDay": false, "essential": false, "trips": ["two_day_hike", "winter_trip"], "ulads": ["upy", "usp"], "note": "Для орієнтування на теренівках" },
+
+    { "id": "tshirt", "name": "Футболка (бавовна / швидкосохнуча)", "category": "clothes", "weightG": 160, "priceUah": 280, "perDay": true, "essential": true, "trips": ["summer_camp", "two_day_hike", "water_rafting"], "ulads": "all", "note": "По 1 на день (або чергувати з пранням)" },
+    { "id": "underwear", "name": "Спідня білизна (комплект)", "category": "clothes", "weightG": 70, "priceUah": 140, "perDay": true, "essential": true, "trips": ["summer_camp", "two_day_hike", "winter_trip", "water_rafting"], "ulads": "all", "note": "Запас на кожну добу" },
+    { "id": "socks", "name": "Трекінгові шкарпетки (пара)", "category": "clothes", "weightG": 65, "priceUah": 170, "perDay": true, "essential": true, "trips": ["summer_camp", "two_day_hike", "winter_trip", "water_rafting"], "ulads": "all", "note": "Завжди +1 пара лише для сну" },
+    { "id": "thermal", "name": "Термобілизна (верх і низ)", "category": "clothes", "weightG": 390, "priceUah": 950, "perDay": false, "essential": true, "trips": ["summer_camp", "two_day_hike", "winter_trip"], "ulads": "all", "note": "Для сну та холодних ранків" },
+    { "id": "fleece", "name": "Флісова кофта", "category": "clothes", "weightG": 380, "priceUah": 890, "perDay": false, "essential": true, "trips": ["summer_camp", "two_day_hike", "winter_trip", "water_rafting"], "ulads": "all", "note": "Середній утеплювальний шар" },
+    { "id": "raincoat", "name": "Дощовик / мембранна куртка", "category": "clothes", "weightG": 290, "priceUah": 750, "perDay": false, "essential": true, "trips": ["summer_camp", "two_day_hike", "water_rafting"], "ulads": "all", "note": "Найкраще — пончо, що вкриває наплічник" },
+    { "id": "winter_jacket", "name": "Утеплена куртка (пуховик / синтепон)", "category": "clothes", "weightG": 820, "priceUah": 2600, "perDay": false, "essential": true, "trips": ["winter_trip"], "ulads": "all", "note": "Обов’язково на привалах" },
+    { "id": "hat_gloves", "name": "Шапка, баф і теплі рукавиці", "category": "clothes", "weightG": 210, "priceUah": 450, "perDay": false, "essential": true, "trips": ["winter_trip", "two_day_hike"], "ulads": "all", "note": "Захист від вітру та переохолодження" },
+    { "id": "trek_pants", "name": "Ходові штани (швидкосохнучі)", "category": "clothes", "weightG": 360, "priceUah": 980, "perDay": false, "essential": true, "trips": ["summer_camp", "two_day_hike", "winter_trip", "water_rafting"], "ulads": "all", "note": "Без джинсу — він довго сохне" },
+    { "id": "camp_shoes", "name": "Змінне взуття (крокси / сандалі)", "category": "clothes", "weightG": 340, "priceUah": 450, "perDay": false, "essential": true, "trips": ["summer_camp", "water_rafting"], "ulads": "all", "note": "Для табору, річки й відпочинку ніг" },
+    { "id": "head_cap", "name": "Панама / кепка від сонця", "category": "clothes", "weightG": 85, "priceUah": 240, "perDay": false, "essential": true, "trips": ["summer_camp", "water_rafting", "two_day_hike"], "ulads": "all", "note": "Профілактика теплового удару" },
+
+    { "id": "mess_kit", "name": "КЛМ (кружка, ложка, миска)", "category": "kitchen", "weightG": 260, "priceUah": 320, "perDay": false, "essential": true, "trips": ["summer_camp", "two_day_hike", "winter_trip", "water_rafting"], "ulads": "all", "note": "Нержавійка або харчовий пластик" },
+    { "id": "water_bottle", "name": "Фляга / багаторазова пляшка (1 л)", "category": "kitchen", "weightG": 160, "priceUah": 260, "perDay": false, "essential": true, "trips": ["summer_camp", "two_day_hike", "water_rafting"], "ulads": "all", "note": "Вода окремо рахується (+1000 г на літр)" },
+    { "id": "thermos", "name": "Термос із гарячим чаєм (0.75 л)", "category": "kitchen", "weightG": 490, "priceUah": 780, "perDay": false, "essential": true, "trips": ["winter_trip"], "ulads": "all", "note": "Незамінний узимку" },
+    { "id": "daily_food", "name": "Сухий пайок / розкладка їжі", "category": "kitchen", "weightG": 600, "priceUah": 220, "perDay": true, "essential": true, "trips": ["two_day_hike", "winter_trip", "water_rafting"], "ulads": "all", "note": "Орієнтовно 600 г/день на особу" },
+    { "id": "stove_share", "name": "Пальник + частка газового балона", "category": "kitchen", "weightG": 310, "priceUah": 850, "perDay": false, "essential": false, "trips": ["two_day_hike", "winter_trip"], "ulads": ["upy", "usp"], "note": "1 комплект на гурток/пару" },
+
+    { "id": "headlamp", "name": "Налобний ліхтарик + запасні батарейки", "category": "safety", "weightG": 115, "priceUah": 390, "perDay": false, "essential": true, "trips": ["summer_camp", "two_day_hike", "winter_trip", "water_rafting"], "ulads": "all", "note": "Звільняє руки вночі та в наметі" },
+    { "id": "medkit", "name": "Індивідуальна міні-аптечка", "category": "safety", "weightG": 190, "priceUah": 280, "perDay": false, "essential": true, "trips": ["summer_camp", "two_day_hike", "winter_trip", "water_rafting"], "ulads": "all", "note": "Пластирі, антисептик, власні ліки" },
+    { "id": "whistle_foil", "name": "Свисток та рятувальна термоковдра", "category": "safety", "weightG": 80, "priceUah": 150, "perDay": false, "essential": true, "trips": ["two_day_hike", "winter_trip", "water_rafting"], "ulads": "all", "note": "Обов’язково для маршрутів" },
+    { "id": "powerbank", "name": "Павербанк (10 000 mAh) + кабель", "category": "safety", "weightG": 230, "priceUah": 790, "perDay": false, "essential": false, "trips": ["summer_camp", "two_day_hike", "winter_trip", "water_rafting"], "ulads": ["upy", "usp"], "note": "У теплій внутрішній кишені взимку" },
+    { "id": "repellent", "name": "Засіб від кліщів і комарів + SPF", "category": "safety", "weightG": 140, "priceUah": 260, "perDay": false, "essential": true, "trips": ["summer_camp", "two_day_hike", "water_rafting"], "ulads": "all", "note": "Перевірка на кліщів щовечора" },
+    { "id": "pocket_knife", "name": "Складаний ніж (для юнацтва/УСП)", "category": "safety", "weightG": 95, "priceUah": 450, "perDay": false, "essential": false, "trips": ["summer_camp", "two_day_hike", "water_rafting"], "ulads": ["upy", "usp"], "note": "Лише з дозволу виховника" },
+
+    { "id": "hygiene_kit", "name": "Засоби гігієни (щітка, паста, мило)", "category": "personal", "weightG": 180, "priceUah": 160, "perDay": false, "essential": true, "trips": ["summer_camp", "two_day_hike", "winter_trip", "water_rafting"], "ulads": "all", "note": "Тревел-формат у косметичці" },
+    { "id": "microfiber_towel", "name": "Рушник із мікрофібри", "category": "personal", "weightG": 130, "priceUah": 280, "perDay": false, "essential": true, "trips": ["summer_camp", "water_rafting"], "ulads": "all", "note": "Сохне втричі швидше за махровий" },
+    { "id": "trash_bags", "name": "Пакети для сміття та брудних речей", "category": "personal", "weightG": 60, "priceUah": 50, "perDay": false, "essential": true, "trips": ["summer_camp", "two_day_hike", "winter_trip", "water_rafting"], "ulads": "all", "note": "Принцип «Не залишай сліду»" },
+    { "id": "wet_wipes", "name": "Вологі та паперові серветки", "category": "personal", "weightG": 120, "priceUah": 70, "perDay": false, "essential": false, "trips": ["summer_camp", "two_day_hike", "winter_trip", "water_rafting"], "ulads": "all", "note": "Швидка гігієна в дорозі" }
+  ],
+  "camps": [
+    {
+      "id": "skole_summer",
+      "title": "Курінний табір «Лісова Пісня»",
+      "type": "summer_camp",
+      "season": "summer",
+      "seasonLabel": "Літо",
+      "ulads": ["upy"],
+      "uladLabel": "Юнацтво (11–18 р.)",
+      "difficulty": "medium",
+      "difficultyLabel": "Середня",
+      "location": "Сколівські Бескиди, Львівщина",
+      "days": 10,
+      "priceUah": 3200,
+      "summary": "Класичний наметовий вишкільно-мандрівний табір із піонерством, ватрами, тереновими іграми та виходом на г. Парашку.",
+      "highlights": ["Навчання в’язання вузлів та табірництва", "2-денна мандрівка хребтом", "Вечірні ватри й змагання між гуртками"]
+    },
+    {
+      "id": "novactvo_meadow",
+      "title": "Новацький табір «Стежка Сонячних Промінчиків»",
+      "type": "summer_camp",
+      "season": "summer",
+      "seasonLabel": "Літо",
+      "ulads": ["upn"],
+      "uladLabel": "Новацтво (6–11 р.)",
+      "difficulty": "easy",
+      "difficultyLabel": "Легка",
+      "location": "с. Космач, Івано-Франківщина",
+      "days": 7,
+      "priceUah": 3600,
+      "summary": "Казково-ігровий стаціонарний табір у затишній оселі з гутірками, творчими майстерками та першими маленькими походами.",
+      "highlights": ["Зручне розміщення й 4-разове харчування", "Навчання через гру й казку", "Щоденні фотозвіти для батьків"]
+    },
+    {
+      "id": "chornogora_hike",
+      "title": "Теренівка «Хребтами Карпат»",
+      "type": "two_day_hike",
+      "season": "autumn",
+      "seasonLabel": "Осінь",
+      "ulads": ["upy", "usp"],
+      "uladLabel": "Юнацтво / УСП",
+      "difficulty": "hard",
+      "difficultyLabel": "Складна",
+      "location": "Боржавський хребет, Закарпаття",
+      "days": 3,
+      "priceUah": 1100,
+      "summary": "Інтенсивний вихід вихідного дня з перевіркою орієнтування за компасом, приготуванням їжі на пальнику та ночівлею на високогір’ї.",
+      "highlights": ["Орієнтування без мобільного зв’язку", "Світанок на г. Великий Верх", "Практикум із безпеки в горах"]
+    },
+    {
+      "id": "roztochia_quest",
+      "title": "Дводенна теренівка «Слідами Опілля»",
+      "type": "two_day_hike",
+      "season": "spring",
+      "seasonLabel": "Весна",
+      "ulads": ["upn", "upy"],
+      "uladLabel": "Новацтво / Юнацтво",
+      "difficulty": "easy",
+      "difficultyLabel": "Легка",
+      "location": "Розточчя, Львівщина",
+      "days": 2,
+      "priceUah": 750,
+      "summary": "Перший справжній похід із легкими наплічниками: легендована гра лісовими стежками, пікнік і в'язання вузлів.",
+      "highlights": ["Комфортний кілометраж (до 8 км/день)", "Пошук контрольних пунктів", "Підготовка до літнього табору"]
+    },
+    {
+      "id": "winter_carpathians",
+      "title": "Зимовий вишкіл «Снігові Слідопити»",
+      "type": "winter_trip",
+      "season": "winter",
+      "seasonLabel": "Зима",
+      "ulads": ["upy", "usp"],
+      "uladLabel": "Юнацтво / УСП",
+      "difficulty": "hard",
+      "difficultyLabel": "Складна",
+      "location": "с. Ясіня, Закарпаття",
+      "days": 4,
+      "priceUah": 2900,
+      "summary": "Практикум із зимової безпеки, багатошарового одягу, порятунку від переохолодження та походів засніженими лісами.",
+      "highlights": ["Ночівля в теплій базі та денні виходи", "Побудова тимчасового укриття в снігу", "Робота зі спорядженням у мороз"]
+    },
+    {
+      "id": "dnister_kayak",
+      "title": "Водний сплав «Дністровська Чайка»",
+      "type": "water_rafting",
+      "season": "summer",
+      "seasonLabel": "Літо",
+      "ulads": ["upy", "usp"],
+      "uladLabel": "Юнацтво / УСП",
+      "difficulty": "medium",
+      "difficultyLabel": "Середня",
+      "location": "Дністровський каньйон, Тернопільщина",
+      "days": 4,
+      "priceUah": 2400,
+      "summary": "Мандрування байдарками мальовничими меандрами Дністра з ночівлями на березі, правилами водної безпеки та вечірньою гітарою.",
+      "highlights": ["Інструктаж з техніки веслування й рятувальних жилетів", "Пакування речей у гермомішки", "Огляд водоспадів та гротів"]
+    }
+  ],
+  "safetyChecklist": [
+    { "id": "s1", "title": "Медична довідка та контакти батьків", "detail": "Актуальна довідка (форма 079/о для табору) і картка з алергіями у зіп-пакеті." },
+    { "id": "s2", "title": "Власні регулярні ліки", "detail": "Якщо дитина або учасник приймає постійні препарати — передати виховнику з інструкцією." },
+    { "id": "s3", "title": "Рознесені черевики", "detail": "Не взувайте абсолютно нове взуття на мандрівку, щоб уникнути мозолів у перший день." },
+    { "id": "s4", "title": "Герметизація спальника та змінного одягу", "detail": "Складіть сухий одяг у гермомішок або два міцні сміттєві пакети всередині наплічника." },
+    { "id": "s5", "title": "Заряджений телефон + павербанк", "detail": "Увімкніть режим економії заряду й завантажте офлайн-мапу маршруту." },
+    { "id": "s6", "title": "Регулювання лямок наплічника", "detail": "Перевірте вдома: 70% ваги має лягати на стегна (поясний ремінь), а не на плечі." },
+    { "id": "s7", "title": "Нагадування про правило «Не залишай сліду»", "detail": "Усі обгортки, вологі серветки та батарейки забираємо з собою до міста." }
+  ]
+}

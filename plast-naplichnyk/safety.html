@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Пам’ятка безпеки — Пластовий наплічник</title>
+  <meta name="description" content="Правила пакування наплічника, схема розподілу ваги по 4 зонах та інтерактивний чекліст перед виїздом на пластовий табір.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Пам’ятка безпеки — Пластовий наплічник">
+  <meta property="og:description" content="Як правильно пакувати рюкзак і що перевірити перед виходом на маршрут.">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <script>
+    try {
+      var t = localStorage.getItem('plast_theme');
+      var dark = t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    } catch (e) {}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="site-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="./index.html" class="flex items-center gap-2.5 font-display font-extrabold text-lg text-main shrink-0">
+        <img src="./assets/img/favicon.svg" alt="Логотип Пластовий наплічник" class="w-9 h-9">
+        <span>Пластовий <span class="text-gold-accent">наплічник</span></span>
+      </a>
+      <nav aria-label="Головна навігація" class="hidden md:flex items-center gap-1.5 text-sm font-semibold">
+        <a data-nav href="./index.html" class="nav-link">Головна</a>
+        <a data-nav href="./builder.html" class="nav-link">Конструктор</a>
+        <a data-nav href="./camps.html" class="nav-link">Табори</a>
+        <a data-nav href="./safety.html" class="nav-link">Безпека</a>
+        <a data-nav href="./contacts.html" class="nav-link">Контакти</a>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" class="theme-switch" aria-label="Перемкнути тему оформлення" aria-pressed="false">
+          <span class="theme-switch-thumb">
+            <svg id="theme-icon-sun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+            <svg id="theme-icon-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+          </span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Відкрити меню" aria-expanded="false" class="md:hidden p-2 rounded-xl surface-soft">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" aria-label="Мобільна навігація" class="hidden md:hidden border-t border-theme px-4 py-3 space-y-1 text-sm font-semibold">
+      <a data-nav href="./index.html" class="nav-link block">Головна</a>
+      <a data-nav href="./builder.html" class="nav-link block">Конструктор</a>
+      <a data-nav href="./camps.html" class="nav-link block">Табори</a>
+      <a data-nav href="./safety.html" class="nav-link block">Безпека</a>
+      <a data-nav href="./contacts.html" class="nav-link block">Контакти</a>
+    </nav>
+  </header>
+
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+    <section class="hero-surface rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+      <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold mb-2">🛡️ Обережно!</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold">Пам’ятка безпеки та правильного пакування</h1>
+      <p class="text-emerald-100/90 mt-1 text-sm sm:text-base max-w-2xl">Щоб спина не боліла, центр ваги не тягнув назад, а речі лишалися сухими навіть під зливою в Карпатах.</p>
+    </section>
+
+    <!-- Наочна схема пакування наплічника по 4 зонах -->
+    <section class="grid lg:grid-cols-12 gap-6 items-center reveal">
+      <div class="lg:col-span-5 surface-card rounded-3xl p-6 flex flex-col items-center">
+        <h2 class="font-extrabold text-base text-main mb-4">Схема розрізу наплічника</h2>
+        <svg viewBox="0 0 260 310" class="w-full max-w-[260px]" role="img" aria-label="Схема пакування наплічника за 4 зонами">
+          <!-- Спинка / лямки (праворуч) -->
+          <path d="M188 55 C215 70 218 165 188 215" fill="none" stroke="var(--text-muted)" stroke-width="10" stroke-linecap="round" opacity="0.4"/>
+          <text x="208" y="140" fill="var(--text-muted)" font-size="11" font-weight="700" transform="rotate(90 208 140)" text-anchor="middle">ДО СПИНИ</text>
+
+          <!-- Зона 4: Клапан -->
+          <path d="M62 60 Q122 14 182 60 L182 78 L62 78 Z" fill="#6b5b95" opacity="0.9"/>
+          <text x="122" y="57" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">4 · Клапан</text>
+
+          <!-- Зона 3: Зверху -->
+          <rect x="60" y="84" width="124" height="58" rx="10" fill="#d4a017"/>
+          <text x="122" y="118" text-anchor="middle" fill="#18271c" font-size="13" font-weight="800">3 · Швидкий доступ</text>
+
+          <!-- Зона 2: Найважче (ближче до спини) -->
+          <rect x="112" y="148" width="72" height="82" rx="10" fill="#d45834"/>
+          <text x="148" y="185" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">2</text>
+          <text x="148" y="201" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">Важке</text>
+
+          <!-- Легкий одяг спереду від важкої зони -->
+          <rect x="60" y="148" width="46" height="82" rx="10" fill="#3d7a80"/>
+          <text x="83" y="193" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">Одяг</text>
+
+          <!-- Зона 1: Низ -->
+          <path d="M60 236 H184 V266 Q184 288 160 288 H84 Q60 288 60 266 Z" fill="#225435"/>
+          <text x="122" y="266" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">1 · Спальник</text>
+        </svg>
+      </div>
+
+      <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+        <div class="surface-card surface-card-hover rounded-2xl p-5 border-l-4 border-l-[#225435]">
+          <span class="text-xs font-extrabold uppercase text-emerald-700 dark:text-emerald-300">Зона 1 · Низ</span>
+          <h3 class="font-bold text-lg text-main mt-1">Легке й об’ємне</h3>
+          <p class="text-sm text-sub mt-1">Спальник, запасний одяг для сну (обов’язково в герметичному пакеті).</p>
+        </div>
+        <div class="surface-card surface-card-hover rounded-2xl p-5 border-l-4 border-l-[#d45834]">
+          <span class="text-xs font-extrabold uppercase text-orange-700 dark:text-orange-300">Зона 2 · Ближче до спини</span>
+          <h3 class="font-bold text-lg text-main mt-1">Найважче</h3>
+          <p class="text-sm text-sub mt-1">Їжа, вода, казанок, намет, газовий балон — щоб не відхиляти корпус.</p>
+        </div>
+        <div class="surface-card surface-card-hover rounded-2xl p-5 border-l-4 border-l-[#d4a017]">
+          <span class="text-xs font-extrabold uppercase text-amber-700 dark:text-amber-300">Зона 3 · Зверху</span>
+          <h3 class="font-bold text-lg text-main mt-1">Швидкий доступ</h3>
+          <p class="text-sm text-sub mt-1">Фліска, дощовик, аптечка, налобний ліхтарик і перекус на привал.</p>
+        </div>
+        <div class="surface-card surface-card-hover rounded-2xl p-5 border-l-4 border-l-[#6b5b95]">
+          <span class="text-xs font-extrabold uppercase text-purple-700 dark:text-purple-300">Зона 4 · Клапан і кишені</span>
+          <h3 class="font-bold text-lg text-main mt-1">Дрібниці й безпека</h3>
+          <p class="text-sm text-sub mt-1">Документи у зіп-пакеті, свисток, серветки, телефон, компас і карта.</p>
+        </div>
+        <div class="sm:col-span-2 rounded-2xl p-4 border border-red-500/35 bg-red-500/10 flex items-center gap-4">
+          <span class="text-3xl shrink-0">🚑</span>
+          <div class="text-sm">
+            <p class="font-extrabold text-main">Екстрений зв’язок у горах: <span class="text-red-600 dark:text-red-400">101</span> (ДСНС) або <span class="text-red-600 dark:text-red-400">112</span></p>
+            <p class="text-xs text-sub mt-0.5">У разі травми, переохолодження чи втрати орієнтації негайно повідомте виховника/коменданта.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-4 reveal">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-main">Контрольний чекліст перед виїздом</h2>
+          <p class="text-sm text-sub">Відмітки зберігаються автоматично у вашому браузері.</p>
+        </div>
+        <button id="btn-reset-safety" type="button" class="px-3.5 py-2 rounded-xl surface-soft text-xs font-bold hover:opacity-80">Очистити чекліст</button>
+      </div>
+
+      <div class="surface-card rounded-xl p-4">
+        <div class="flex justify-between text-xs font-bold mb-2 text-main">
+          <span>Готовність до виїзду</span>
+          <span id="safety-progress-text">0 з 7 (0%)</span>
+        </div>
+        <div class="h-2.5 rounded-full surface-soft overflow-hidden">
+          <div id="safety-progress-bar" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width:0%"></div>
+        </div>
+      </div>
+
+      <ul id="safety-checklist" class="space-y-2.5"></ul>
+    </section>
+
+    <section class="space-y-3 reveal">
+      <h2 class="text-2xl font-extrabold text-main">Короткі відповіді (FAQ)</h2>
+      <div class="space-y-2.5">
+        <div class="surface-card rounded-2xl overflow-hidden">
+          <button type="button" class="accordion-btn w-full px-5 py-4 flex items-center justify-between text-left font-bold text-sm text-main" aria-expanded="false" aria-controls="faq-1">
+            <span>Що таке принцип тришарового одягу?</span>
+            <span class="accordion-arrow transition-transform text-gold-accent">▾</span>
+          </button>
+          <div id="faq-1" class="hidden px-5 pb-4 text-sm text-sub leading-relaxed border-t border-theme pt-3">
+            Перший шар (термобілизна) відводить вологу від тіла, другий (фліс) утримує тепло, третій (мембранна куртка чи дощовик) захищає від вітру й дощу.
+          </div>
+        </div>
+        <div class="surface-card rounded-2xl overflow-hidden">
+          <button type="button" class="accordion-btn w-full px-5 py-4 flex items-center justify-between text-left font-bold text-sm text-main" aria-expanded="false" aria-controls="faq-2">
+            <span>Чому не можна вішати багато речей ззовні наплічника?</span>
+            <span class="accordion-arrow transition-transform text-gold-accent">▾</span>
+          </button>
+          <div id="faq-2" class="hidden px-5 pb-4 text-sm text-sub leading-relaxed border-t border-theme pt-3">
+            Казанки, черевики й пакети ззовні розбалансовують центр ваги, чіпляються за гілки та легко намокають або губляться в густому лісі.
+          </div>
+        </div>
+        <div class="surface-card rounded-2xl overflow-hidden">
+          <button type="button" class="accordion-btn w-full px-5 py-4 flex items-center justify-between text-left font-bold text-sm text-main" aria-expanded="false" aria-controls="faq-3">
+            <span>Як уберегти спальник від дощу всередині наплічника?</span>
+            <span class="accordion-arrow transition-transform text-gold-accent">▾</span>
+          </button>
+          <div id="faq-3" class="hidden px-5 pb-4 text-sm text-sub leading-relaxed border-t border-theme pt-3">
+            Накідки (рейнкавера) недостатньо для переходу через річку чи зливи. Спальник та одяг для сну завжди кладіть у гермомішок або два міцні пакети для сміття всередині наплічника.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer z-10 mt-16">
+    <svg class="block w-full h-10 -mt-10 pointer-events-none" viewBox="0 0 1440 80" preserveAspectRatio="none" style="color: var(--bg-footer);">
+      <path fill="currentColor" d="M0 78 L180 28 L350 62 L520 18 L720 56 L920 14 L1100 54 L1280 26 L1440 60 V80 H0 Z"/>
+    </svg>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p><strong class="text-white">Пластовий наплічник</strong> — навчальний MVP-проєкт (2026).</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="./index.html">Головна</a>
+        <a href="./builder.html">Конструктор</a>
+        <a href="./camps.html">Табори</a>
+        <a href="./contacts.html">Контакти</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/bg-decor.js" defer></script>
+  <script src="./assets/js/app.js" defer></script>
+  <script src="./assets/js/safety.js" defer></script>
+</body>
+</html>

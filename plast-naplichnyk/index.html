@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Пластовий наплічник — Конструктор спорядження та гід по таборах</title>
+  <meta name="description" content="Інтерактивний конструктор пластового наплічника з розрахунком ваги, бюджету, діаграмою та каталогом таборів для новацтва, юнацтва і УСП.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Пластовий наплічник — Конструктор спорядження">
+  <meta property="og:description" content="Збери оптимальний наплічник під табір чи мандрівку, перевір безпечну вагу для свого уладу та збережи чекліст.">
+  <meta property="og:image" content="./assets/img/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <script>
+    try {
+      var t = localStorage.getItem('plast_theme');
+      var dark = t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    } catch (e) {}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-amber-400 focus:text-stone-900 focus:rounded-lg">Перейти до вмісту</a>
+
+  <header class="site-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="./index.html" class="flex items-center gap-2.5 font-display font-extrabold text-lg text-main shrink-0">
+        <img src="./assets/img/favicon.svg" alt="Логотип Пластовий наплічник" class="w-9 h-9 drop-shadow-sm">
+        <span>Пластовий <span class="text-gold-accent">наплічник</span></span>
+      </a>
+      <nav aria-label="Головна навігація" class="hidden md:flex items-center gap-1.5 text-sm font-semibold">
+        <a data-nav href="./index.html" class="nav-link">Головна</a>
+        <a data-nav href="./builder.html" class="nav-link">Конструктор</a>
+        <a data-nav href="./camps.html" class="nav-link">Табори</a>
+        <a data-nav href="./safety.html" class="nav-link">Безпека</a>
+        <a data-nav href="./contacts.html" class="nav-link">Контакти</a>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" class="theme-switch" aria-label="Перемкнути тему оформлення" aria-pressed="false">
+          <span class="theme-switch-thumb">
+            <svg id="theme-icon-sun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+            <svg id="theme-icon-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+          </span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Відкрити меню" aria-expanded="false" class="md:hidden p-2 rounded-xl surface-soft">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" aria-label="Мобільна навігація" class="hidden md:hidden border-t border-theme px-4 py-3 space-y-1 text-sm font-semibold">
+      <a data-nav href="./index.html" class="nav-link block">Головна</a>
+      <a data-nav href="./builder.html" class="nav-link block">Конструктор</a>
+      <a data-nav href="./camps.html" class="nav-link block">Табори</a>
+      <a data-nav href="./safety.html" class="nav-link block">Безпека</a>
+      <a data-nav href="./contacts.html" class="nav-link block">Контакти</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="relative z-10 flex-1">
+    <!-- HERO з живою анімованою сценою (день / ніч перемикаються з темою!) -->
+    <section class="hero-surface text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid lg:grid-cols-12 gap-10 items-center relative z-10">
+        <div class="lg:col-span-6 space-y-6">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur border border-white/25 text-xs font-bold tracking-wide text-amber-200">
+            ✦ Сильно! Красно! Обережно! Бистро!
+          </span>
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.3rem] font-extrabold leading-[1.12]">
+            Збери ідеальний <span class="text-amber-300">пластовий наплічник</span> без зайвих кілограмів
+          </h1>
+          <p class="text-base sm:text-lg text-emerald-50/90 max-w-xl leading-relaxed">
+            Живий конструктор спорядження для новацтва, юнацтва та старшопластунів. Обери формат табору — отримай готовий список, норму ваги, бюджет та діаграму в один клік.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="./builder.html" class="btn-gold px-6 py-3.5 rounded-xl font-extrabold text-sm">
+              🎒 Відкрити конструктор
+            </a>
+            <a href="./camps.html" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur text-white font-bold text-sm border border-white/30 transition">
+              Каталог таборів →
+            </a>
+          </div>
+          <div class="flex flex-wrap gap-6 pt-3 text-xs sm:text-sm text-emerald-100/90">
+            <span class="flex items-center gap-1.5"><strong class="text-amber-300 text-base">4</strong> сценарії виїздів</span>
+            <span class="flex items-center gap-1.5"><strong class="text-amber-300 text-base">3</strong> улади з нормами</span>
+            <span class="flex items-center gap-1.5"><strong class="text-amber-300 text-base">37</strong> позицій у базі</span>
+          </div>
+        </div>
+
+        <!-- Жива ілюстрація табору -->
+        <div class="lg:col-span-6 relative">
+          <div class="rounded-3xl overflow-hidden border border-white/25 shadow-2xl bg-black/20 backdrop-blur-sm">
+            <svg viewBox="0 0 560 360" class="w-full h-auto block" role="img" aria-label="Ілюстрація пластового табору в Карпатах з наметом і ватрою">
+              <defs>
+                <linearGradient id="heroDaySky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2c6f59"/><stop offset="55%" stop-color="#5da176"/><stop offset="100%" stop-color="#f2c86b"/>
+                </linearGradient>
+                <linearGradient id="heroNightSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#07131d"/><stop offset="55%" stop-color="#102c36"/><stop offset="100%" stop-color="#224e42"/>
+                </linearGradient>
+                <radialGradient id="fireGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffae42" stop-opacity="0.75"/>
+                  <stop offset="100%" stop-color="#ff7847" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Небо: день / ніч -->
+              <rect class="hero-day-layer" width="560" height="360" fill="url(#heroDaySky)"/>
+              <rect class="hero-night-layer" width="560" height="360" fill="url(#heroNightSky)"/>
+
+              <!-- Денне сонце і хмари -->
+              <g class="hero-day-layer">
+                <g class="anim-sun-rays" transform="translate(442 82)">
+                  <circle r="36" fill="#fde68a" opacity="0.28"/>
+                  <circle r="24" fill="#fef08a"/>
+                  <path d="M0 -42 V-52 M0 42 V52 M-42 0 H-52 M42 0 H52 M-30 -30 L-37 -37 M30 -30 L37 -37 M-30 30 L-37 37 M30 30 L37 37" stroke="#fef08a" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <g class="anim-cloud" opacity="0.82">
+                  <path d="M88 92 C88 78 106 72 118 80 C124 64 150 64 156 80 C170 76 184 86 180 98 H88 Z" fill="#fefce8"/>
+                </g>
+                <g class="anim-cloud" style="animation-delay:2s" opacity="0.65">
+                  <path d="M262 66 C262 56 276 52 284 58 C290 46 310 46 316 58 C328 54 338 62 334 72 H262 Z" fill="#fefce8"/>
+                </g>
+              </g>
+
+              <!-- Нічний місяць і зірки -->
+              <g class="hero-night-layer">
+                <circle cx="446" cy="78" r="28" fill="#fef3c7" opacity="0.92"/>
+                <circle cx="458" cy="70" r="24" fill="#091a24"/>
+                <circle class="anim-star" cx="76" cy="54" r="2.8" fill="#fff"/>
+                <circle class="anim-star" style="animation-delay:0.8s" cx="142" cy="88" r="2.2" fill="#fde68a"/>
+                <circle class="anim-star" style="animation-delay:1.4s" cx="226" cy="46" r="3" fill="#fff"/>
+                <circle class="anim-star" style="animation-delay:0.4s" cx="318" cy="74" r="2.3" fill="#fde68a"/>
+                <circle class="anim-star" style="animation-delay:2s" cx="386" cy="42" r="2.6" fill="#fff"/>
+                <circle class="anim-star" style="animation-delay:1.7s" cx="508" cy="112" r="2.4" fill="#fff"/>
+                <ellipse cx="290" cy="272" rx="125" ry="62" fill="url(#fireGlow)"/>
+              </g>
+
+              <!-- Герб-водяний знак у небі -->
+              <g class="anim-lily-pulse" transform="translate(215 96)" opacity="0.28">
+                <path d="M35 0 C48 20 48 38 35 60 C22 38 22 20 35 0 Z" fill="#fde68a"/>
+                <path d="M35 58 C14 56 4 42 4 26 C18 28 28 40 32 52 M35 58 C56 56 66 42 66 26 C52 28 42 40 38 52" fill="#fde68a"/>
+                <rect x="20" y="60" width="30" height="5" rx="2.5" fill="#fde68a"/>
+              </g>
+
+              <!-- Карпатські хребти -->
+              <path d="M0 245 L98 158 L192 222 L310 128 L428 214 L560 148 V360 H0 Z" fill="#1e4933"/>
+              <path d="M0 268 L138 198 L254 252 L396 184 L560 238 V360 H0 Z" fill="#153726"/>
+              <path d="M0 286 Q190 250 380 278 T560 268 V360 H0 Z" fill="#0f281b"/>
+
+              <!-- Ялинки -->
+              <g fill="#0a1c13">
+                <path d="M40 282 L58 210 L76 282 Z M44 252 L58 202 L72 252 Z"/>
+                <path d="M84 290 L98 232 L112 290 Z"/>
+                <path d="M466 282 L486 202 L506 282 Z"/>
+                <path d="M506 292 L524 226 L542 292 Z"/>
+              </g>
+
+              <!-- Намет -->
+              <g transform="translate(116 200)">
+                <path d="M0 98 L76 0 L152 98 Z" fill="#d9a120"/>
+                <path d="M76 0 L152 98 H76 Z" fill="#b98311"/>
+                <path d="M52 98 L76 46 L100 98 Z" fill="#1a3324"/>
+                <path class="hero-night-layer" d="M56 98 L76 52 L96 98 Z" fill="#ffb84d" opacity="0.65"/>
+                <path d="M76 -8 V0 M0 98 L-16 106 M152 98 L168 106" stroke="#fde68a" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- Наплічник біля намету -->
+              <g class="anim-bob-pack" style="animation-duration:8s" transform="translate(260 252)">
+                <rect x="0" y="0" width="28" height="36" rx="8" fill="#2f7a4c" stroke="#f2c44f" stroke-width="2"/>
+                <rect x="6" y="16" width="16" height="12" rx="3" fill="#f2c44f"/>
+              </g>
+
+              <!-- Ватра -->
+              <g transform="translate(342 266)">
+                <path d="M-28 24 L28 12 M-28 12 L28 24" stroke="#6b3e26" stroke-width="8" stroke-linecap="round"/>
+                <g class="anim-flame-outer">
+                  <path d="M0 -42 C18 -14 26 2 15 20 C8 26 -8 26 -15 20 C-26 2 -18 -14 0 -42 Z" fill="#e85d34"/>
+                </g>
+                <g class="anim-flame-inner">
+                  <path d="M0 -24 C10 -8 13 4 7 18 C4 22 -4 22 -7 18 C-13 4 -10 -8 0 -24 Z" fill="#fde047"/>
+                </g>
+                <circle class="anim-ember" style="--ember-dx:-14px" cx="-6" cy="-16" r="3" fill="#fde047"/>
+                <circle class="anim-ember" style="--ember-dx:16px; animation-delay:0.8s" cx="6" cy="-22" r="2.6" fill="#ff7c52"/>
+                <circle class="anim-ember" style="--ember-dx:4px; animation-delay:1.6s" cx="0" cy="-28" r="3.2" fill="#fde047"/>
+              </g>
+            </svg>
+          </div>
+          <!-- Плаваюча підказка поверх сцени -->
+          <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 -left-5 surface-card rounded-2xl px-4 py-3 animate-fade-in">
+            <span class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-600 dark:text-amber-300 flex items-center justify-center text-xl">🔥</span>
+            <div>
+              <p class="text-xs font-extrabold text-main">Спробуй перемкнути тему!</p>
+              <p class="text-[11px] text-muted">День перетворюється на таборову ніч</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Хвилястий перехід унизу hero -->
+      <svg class="block w-full h-10 sm:h-14" viewBox="0 0 1440 80" preserveAspectRatio="none" style="color: var(--bg-page);">
+        <path fill="currentColor" d="M0 38 C240 82 480 0 720 38 C960 76 1200 10 1440 42 V80 H0 Z"/>
+      </svg>
+    </section>
+
+    <!-- 3 кроки -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block px-3 py-1 rounded-full badge-theme text-xs font-bold uppercase tracking-wider mb-3">Просто й швидко</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-main">Як зібратися в мандрівку за 3 кроки</h2>
+        <p class="text-sub mt-2">Жодного хаосу перед збіркою чи виходом у Карпати.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="surface-card surface-card-hover rounded-2xl p-6 border-t-4 border-t-[#225435]">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-2xl flex items-center justify-center mb-4">🧭</div>
+          <h3 class="font-extrabold text-lg mb-2 text-main">1. Обери виїзд і улад</h3>
+          <p class="text-sm text-sub leading-relaxed">Задай формат, кількість днів та вагу учасника — система одразу порахує безпечну норму навантаження.</p>
+        </article>
+        <article class="surface-card surface-card-hover rounded-2xl p-6 border-t-4 border-t-[#d4a017]">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-700 dark:text-amber-300 text-2xl flex items-center justify-center mb-4">⚖️</div>
+          <h3 class="font-extrabold text-lg mb-2 text-main">2. Налаштуй спорядження</h3>
+          <p class="text-sm text-sub leading-relaxed">Вмикай чи вимикай речі, додавай власні позиції та миттєво бач розподіл ваги на діаграмі Chart.js.</p>
+        </article>
+        <article class="surface-card surface-card-hover rounded-2xl p-6 border-t-4 border-t-[#d45834]">
+          <div class="w-12 h-12 rounded-2xl bg-orange-500/15 text-orange-700 dark:text-orange-300 text-2xl flex items-center justify-center mb-4">✅</div>
+          <h3 class="font-extrabold text-lg mb-2 text-main">3. Спакуй за чеклістом</h3>
+          <p class="text-sm text-sub leading-relaxed">Відмічай спаковані речі (прогрес зберігається), скопіюй список у чат гуртка або роздрукуй.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- НОВА СЕКЦІЯ: Улади Пласту та норми ваги -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 reveal">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full badge-theme text-xs font-bold uppercase tracking-wider mb-2">Безпека спини</span>
+          <h2 class="text-3xl font-extrabold text-main">Улади Пласту та норми ваги наплічника</h2>
+        </div>
+        <a href="./safety.html" class="text-sm font-bold text-accent hover:underline">Правила пакування →</a>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="surface-card surface-card-hover rounded-2xl p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-amber-400/25 text-amber-800 dark:text-amber-300 text-xs font-extrabold">УПН · 6–11 років</span>
+            <span class="text-2xl">🌻</span>
+          </div>
+          <div>
+            <h3 class="text-xl font-extrabold text-main">Новацтво</h3>
+            <p class="text-sm text-sub mt-1">Оптимально — <strong>до 10–13%</strong> маси тіла (не більше ~5.5 кг). Намет і казанок везе транспорт або несуть виховники.</p>
+          </div>
+          <div class="mt-auto space-y-2">
+            <div class="h-2.5 rounded-full overflow-hidden surface-soft">
+              <div class="h-full rounded-full progress-sheen" style="width:45%; background:linear-gradient(90deg,#d97706,#fbbf24,#d97706)"></div>
+            </div>
+            <a href="./builder.html?ulad=upn" class="inline-flex text-sm font-bold text-accent hover:underline">Підібрати для новака →</a>
+          </div>
+        </article>
+
+        <article class="surface-card surface-card-hover rounded-2xl p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold">УПЮ · 11–18 років</span>
+            <span class="text-2xl">⚜️</span>
+          </div>
+          <div>
+            <h3 class="text-xl font-extrabold text-main">Юнацтво</h3>
+            <p class="text-sm text-sub mt-1">Рекомендовано — <strong>до 15–16%</strong> маси тіла (орієнтовно до 12 кг). Поясний ремінь має нести більшість ваги.</p>
+          </div>
+          <div class="mt-auto space-y-2">
+            <div class="h-2.5 rounded-full overflow-hidden surface-soft">
+              <div class="h-full rounded-full progress-sheen" style="width:68%; background:linear-gradient(90deg,#166534,#4ade80,#166534)"></div>
+            </div>
+            <a href="./builder.html?ulad=upy" class="inline-flex text-sm font-bold text-accent hover:underline">Підібрати для юнака →</a>
+          </div>
+        </article>
+
+        <article class="surface-card surface-card-hover rounded-2xl p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-teal-500/20 text-teal-800 dark:text-teal-300 text-xs font-extrabold">УСП · 18+ років</span>
+            <span class="text-2xl">🏔️</span>
+          </div>
+          <div>
+            <h3 class="text-xl font-extrabold text-main">Старшопластунство</h3>
+            <p class="text-sm text-sub mt-1">Допустимо — <strong>до 20%</strong> маси тіла (до 18 кг) для багатоденних автономних мандрівок та вишколів.</p>
+          </div>
+          <div class="mt-auto space-y-2">
+            <div class="h-2.5 rounded-full overflow-hidden surface-soft">
+              <div class="h-full rounded-full progress-sheen" style="width:90%; background:linear-gradient(90deg,#0f766e,#2dd4bf,#0f766e)"></div>
+            </div>
+            <a href="./builder.html?ulad=usp" class="inline-flex text-sm font-bold text-accent hover:underline">Підібрати для УСП →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Слайдер таборів -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 reveal">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full badge-theme text-xs font-bold uppercase tracking-wider mb-2">Афіша виїздів</span>
+          <h2 class="text-3xl font-extrabold text-main">Популярні табори й мандрівки</h2>
+          <p class="text-sub mt-1">Обери подію — конструктор автоматично підготує список під її сезон і формат.</p>
+        </div>
+        <a href="./camps.html" class="text-sm font-bold text-accent hover:underline">Усі табори →</a>
+      </div>
+
+      <div class="swiper camps-swiper pb-12">
+        <div id="camps-swiper-wrapper" class="swiper-wrapper"></div>
+        <div class="swiper-button-prev" aria-label="Попередній слайд"></div>
+        <div class="swiper-button-next" aria-label="Наступний слайд"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </section>
+
+    <!-- НОВИЙ CTA-БАНЕР ПЕРЕД ФУТЕРОМ -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 reveal">
+      <div class="hero-surface rounded-3xl p-8 sm:p-12 text-white flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+        <div class="space-y-2 text-center lg:text-left">
+          <h2 class="text-2xl sm:text-3xl font-extrabold">Готовий до наступної ватри?</h2>
+          <p class="text-emerald-100/90 max-w-xl text-sm sm:text-base">Відкрий конструктор, вибери свій виїзд і за 2 хвилини отримай точний список спорядження без перевантаження.</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3 shrink-0">
+          <a href="./builder.html" class="btn-gold px-6 py-3.5 rounded-xl font-extrabold text-sm">🎒 Зібрати наплічник</a>
+          <a href="./contacts.html" class="px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 font-bold text-sm transition">Поставити запитання</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer z-10 mt-auto">
+    <svg class="block w-full h-10 -mt-10 pointer-events-none" viewBox="0 0 1440 80" preserveAspectRatio="none" style="color: var(--bg-footer);">
+      <path fill="currentColor" d="M0 78 L180 28 L350 62 L520 18 L720 56 L920 14 L1100 54 L1280 26 L1440 60 V80 H0 Z"/>
+    </svg>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid sm:grid-cols-3 gap-8 text-sm">
+      <div class="space-y-2">
+        <div class="flex items-center gap-2 font-display font-extrabold text-lg text-white">
+          <img src="./assets/img/favicon.svg" alt="Логотип" class="w-7 h-7">
+          <span>Пластовий <span class="text-amber-300">наплічник</span></span>
+        </div>
+        <p class="text-xs leading-relaxed" style="color: var(--text-footer-muted);">Навчальний MVP-вебпродукт для підготовки до пластових таборів, теренівок і мандрівок (2026).</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-white mb-3 text-xs uppercase tracking-wider">Навігація</h3>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <a href="./index.html">Головна</a>
+          <a href="./builder.html">Конструктор</a>
+          <a href="./camps.html">Табори</a>
+          <a href="./safety.html">Безпека</a>
+          <a href="./contacts.html">Контакти</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-bold text-white mb-3 text-xs uppercase tracking-wider">Пластове правило</h3>
+        <p class="text-xs leading-relaxed" style="color: var(--text-footer-muted);">«Не залишай сліду» — усе сміття та батарейки забираємо з гір до міста. У екстрених випадках: <strong class="text-amber-300">101 / 112</strong>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+  <script src="./assets/js/bg-decor.js" defer></script>
+  <script src="./assets/js/app.js" defer></script>
+  <script src="./assets/js/home.js" defer></script>
+</body>
+</html>

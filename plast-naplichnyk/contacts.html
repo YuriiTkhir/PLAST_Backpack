@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакти та заявка — Пластовий наплічник</title>
+  <meta name="description" content="Форма зворотного зв’язку та запису на пластові виїзди з клієнтською валідацією RegEx та маскою телефону +380.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Контакти — Пластовий наплічник">
+  <meta property="og:description" content="Надішли запитання щодо спорядження або попередню заявку на табір чи мандрівку.">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <script>
+    try {
+      var t = localStorage.getItem('plast_theme');
+      var dark = t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    } catch (e) {}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="site-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="./index.html" class="flex items-center gap-2.5 font-display font-extrabold text-lg text-main shrink-0">
+        <img src="./assets/img/favicon.svg" alt="Логотип Пластовий наплічник" class="w-9 h-9">
+        <span>Пластовий <span class="text-gold-accent">наплічник</span></span>
+      </a>
+      <nav aria-label="Головна навігація" class="hidden md:flex items-center gap-1.5 text-sm font-semibold">
+        <a data-nav href="./index.html" class="nav-link">Головна</a>
+        <a data-nav href="./builder.html" class="nav-link">Конструктор</a>
+        <a data-nav href="./camps.html" class="nav-link">Табори</a>
+        <a data-nav href="./safety.html" class="nav-link">Безпека</a>
+        <a data-nav href="./contacts.html" class="nav-link">Контакти</a>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" class="theme-switch" aria-label="Перемкнути тему оформлення" aria-pressed="false">
+          <span class="theme-switch-thumb">
+            <svg id="theme-icon-sun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+            <svg id="theme-icon-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+          </span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Відкрити меню" aria-expanded="false" class="md:hidden p-2 rounded-xl surface-soft">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" aria-label="Мобільна навігація" class="hidden md:hidden border-t border-theme px-4 py-3 space-y-1 text-sm font-semibold">
+      <a data-nav href="./index.html" class="nav-link block">Головна</a>
+      <a data-nav href="./builder.html" class="nav-link block">Конструктор</a>
+      <a data-nav href="./camps.html" class="nav-link block">Табори</a>
+      <a data-nav href="./safety.html" class="nav-link block">Безпека</a>
+      <a data-nav href="./contacts.html" class="nav-link block">Контакти</a>
+    </nav>
+  </header>
+
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <section class="hero-surface rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+      <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold mb-2">✉️ Зворотний зв’язок</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold">Контакти та заявка на виїзд</h1>
+      <p class="text-emerald-100/90 mt-1 text-sm sm:text-base max-w-2xl">Навчальний прототип із клієнтською RegEx-валідацією імені, email і маскою телефону +380.</p>
+    </section>
+
+    <div class="grid md:grid-cols-12 gap-8 items-start">
+      <aside class="md:col-span-5 space-y-5">
+        <div class="surface-card rounded-2xl p-6 space-y-4 border-t-4 border-t-[#225435]">
+          <h2 class="font-extrabold text-lg text-main">Демо-осередок</h2>
+          <div class="space-y-3 text-sm text-sub">
+            <p class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl surface-soft flex items-center justify-center">📍</span><span><strong class="text-main block">Локація</strong>м. Львів (навчальний проєкт)</span></p>
+            <p class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl surface-soft flex items-center justify-center">📧</span><span><strong class="text-main block">Ел. пошта</strong>info@plast-pack.example</span></p>
+            <p class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl surface-soft flex items-center justify-center">📞</span><span><strong class="text-main block">Телефон</strong>+380 (00) 000-00-00 (демо)</span></p>
+            <p class="flex items-center gap-3"><span class="w-9 h-9 rounded-xl surface-soft flex items-center justify-center">🕒</span><span><strong class="text-main block">Збірки</strong>Щосуботи, 11:00–13:00 (умовно)</span></p>
+          </div>
+          <div class="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3.5 text-xs text-sub leading-relaxed">
+            <strong class="text-main">Безпека даних:</strong> сайт не має серверної бази даних і не відправляє ваші контакти стороннім сервісам — усі поля обробляються локально в <code>localStorage</code>.
+          </div>
+        </div>
+      </aside>
+
+      <section class="md:col-span-7">
+        <form id="contact-form" class="surface-card rounded-2xl p-6 space-y-4 border-t-4 border-t-[#d4a017]" novalidate>
+          <div>
+            <label for="contact-name" class="block text-sm font-bold text-main mb-1">Ім’я та прізвище *</label>
+            <input id="contact-name" type="text" placeholder="Олена Коваль" class="form-control w-full rounded-xl px-3.5 py-2.5 text-sm">
+            <p id="err-name" class="hidden text-xs font-bold text-red-500 mt-1" role="alert"></p>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contact-phone" class="block text-sm font-bold text-main mb-1">Телефон (+380) *</label>
+              <input id="contact-phone" type="tel" inputmode="tel" placeholder="+380 (97) 123-45-67" class="form-control w-full rounded-xl px-3.5 py-2.5 text-sm">
+              <p id="err-phone" class="hidden text-xs font-bold text-red-500 mt-1" role="alert"></p>
+            </div>
+            <div>
+              <label for="contact-email" class="block text-sm font-bold text-main mb-1">Email *</label>
+              <input id="contact-email" type="email" placeholder="olena@example.com" class="form-control w-full rounded-xl px-3.5 py-2.5 text-sm">
+              <p id="err-email" class="hidden text-xs font-bold text-red-500 mt-1" role="alert"></p>
+            </div>
+          </div>
+          <div>
+            <label for="contact-camp" class="block text-sm font-bold text-main mb-1">Тема / Табір</label>
+            <select id="contact-camp" class="form-control w-full rounded-xl px-3.5 py-2.5 text-sm">
+              <option value="Консультація щодо спорядження">Консультація щодо спорядження</option>
+              <option value="Курінний табір «Лісова Пісня»">Курінний табір «Лісова Пісня»</option>
+              <option value="Новацький табір «Стежка Сонячних Промінчиків»">Новацький табір «Стежка Сонячних Промінчиків»</option>
+              <option value="Теренівка «Хребтами Карпат»">Теренівка «Хребтами Карпат»</option>
+              <option value="Водний сплав «Дністровська Чайка»">Водний сплав «Дністровська Чайка»</option>
+            </select>
+          </div>
+          <div>
+            <label for="contact-message" class="block text-sm font-bold text-main mb-1">Повідомлення *</label>
+            <textarea id="contact-message" rows="4" placeholder="Опишіть вік учасника або запитання щодо спорядження…" class="form-control w-full rounded-xl px-3.5 py-2.5 text-sm"></textarea>
+            <p id="err-message" class="hidden text-xs font-bold text-red-500 mt-1" role="alert"></p>
+          </div>
+          <div>
+            <label class="flex items-start gap-2.5 text-xs text-sub cursor-pointer">
+              <input id="contact-consent" type="checkbox" class="mt-0.5 rounded accent-[#225435]">
+              <span>Розумію, що це навчальна демо-форма і дані зберігаються виключно в моєму браузері.</span>
+            </label>
+            <p id="err-consent" class="hidden text-xs font-bold text-red-500 mt-1" role="alert"></p>
+          </div>
+          <button type="submit" class="btn-primary w-full py-3 rounded-xl font-extrabold text-sm">
+            Надіслати демо-заявку
+          </button>
+          <div id="form-success" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-main">
+            ✅ Форму успішно провалідовано! Заявку збережено локально в розділі нижче.
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <section id="saved-requests-section" class="hidden space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-extrabold text-main">Мої збережені демо-заявки</h2>
+        <button id="btn-clear-requests" type="button" class="text-xs font-bold text-red-500 hover:underline">Очистити</button>
+      </div>
+      <ul id="saved-requests-list" class="space-y-2.5"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer z-10 mt-16">
+    <svg class="block w-full h-10 -mt-10 pointer-events-none" viewBox="0 0 1440 80" preserveAspectRatio="none" style="color: var(--bg-footer);">
+      <path fill="currentColor" d="M0 78 L180 28 L350 62 L520 18 L720 56 L920 14 L1100 54 L1280 26 L1440 60 V80 H0 Z"/>
+    </svg>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p><strong class="text-white">Пластовий наплічник</strong> — навчальний MVP-проєкт (2026).</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="./index.html">Головна</a>
+        <a href="./builder.html">Конструктор</a>
+        <a href="./camps.html">Табори</a>
+        <a href="./safety.html">Безпека</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/bg-decor.js" defer></script>
+  <script src="./assets/js/app.js" defer></script>
+  <script src="./assets/js/contacts.js" defer></script>
+</body>
+</html>

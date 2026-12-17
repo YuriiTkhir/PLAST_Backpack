@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конструктор наплічника — Пластовий наплічник</title>
+  <meta name="description" content="Калькулятор ваги та вартості пластового спорядження з діаграмою Chart.js, чеклістом пакування і збереженням у localStorage.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Конструктор спорядження — Пластовий наплічник">
+  <meta property="og:description" content="Розрахуй точну вагу та бюджет спорядження для табору, мандрівки, зимового вишколу чи сплаву.">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <script>
+    try {
+      var t = localStorage.getItem('plast_theme');
+      var dark = t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    } catch (e) {}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="site-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="./index.html" class="flex items-center gap-2.5 font-display font-extrabold text-lg text-main shrink-0">
+        <img src="./assets/img/favicon.svg" alt="Логотип Пластовий наплічник" class="w-9 h-9">
+        <span>Пластовий <span class="text-gold-accent">наплічник</span></span>
+      </a>
+      <nav aria-label="Головна навігація" class="hidden md:flex items-center gap-1.5 text-sm font-semibold">
+        <a data-nav href="./index.html" class="nav-link">Головна</a>
+        <a data-nav href="./builder.html" class="nav-link">Конструктор</a>
+        <a data-nav href="./camps.html" class="nav-link">Табори</a>
+        <a data-nav href="./safety.html" class="nav-link">Безпека</a>
+        <a data-nav href="./contacts.html" class="nav-link">Контакти</a>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" class="theme-switch" aria-label="Перемкнути тему оформлення" aria-pressed="false">
+          <span class="theme-switch-thumb">
+            <svg id="theme-icon-sun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+            <svg id="theme-icon-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+          </span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Відкрити меню" aria-expanded="false" class="md:hidden p-2 rounded-xl surface-soft">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" aria-label="Мобільна навігація" class="hidden md:hidden border-t border-theme px-4 py-3 space-y-1 text-sm font-semibold">
+      <a data-nav href="./index.html" class="nav-link block">Головна</a>
+      <a data-nav href="./builder.html" class="nav-link block">Конструктор</a>
+      <a data-nav href="./camps.html" class="nav-link block">Табори</a>
+      <a data-nav href="./safety.html" class="nav-link block">Безпека</a>
+      <a data-nav href="./contacts.html" class="nav-link block">Контакти</a>
+    </nav>
+  </header>
+
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-7">
+    <!-- Кольорова шапка конструктора + кнопки швидкого вибору -->
+    <section class="no-print hero-surface rounded-3xl p-6 sm:p-8 text-white shadow-xl space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold mb-2">🎒 Інтерактивний калькулятор</span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold">Конструктор пластового наплічника</h1>
+          <p class="text-emerald-100/90 mt-1 text-sm sm:text-base">Обери сценарій в один клік, скоригуй вагу учасника та відмічай речі, що вже всередині.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-copy-list" type="button" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold transition">📋 Копіювати</button>
+          <button id="btn-print-list" type="button" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold transition">🖨 Друк</button>
+          <button id="btn-reset-builder" type="button" class="px-3.5 py-2 rounded-xl bg-red-500/25 hover:bg-red-500/40 border border-red-300/40 text-xs font-bold transition">↺ Скинути</button>
+        </div>
+      </div>
+      <div id="trip-presets" class="flex flex-wrap gap-2"></div>
+    </section>
+
+    <section class="no-print surface-card rounded-2xl p-5 sm:p-6">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <label for="trip-type" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5">Тип виїзду</label>
+          <select id="trip-type" class="form-control w-full rounded-xl px-3 py-2.5 text-sm"></select>
+        </div>
+        <div>
+          <label for="ulad-select" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5">Улад</label>
+          <select id="ulad-select" class="form-control w-full rounded-xl px-3 py-2.5 text-sm"></select>
+        </div>
+        <div>
+          <label for="days-input" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5">Тривалість (днів, 1–14)</label>
+          <input id="days-input" type="number" min="1" max="14" value="7" class="form-control w-full rounded-xl px-3 py-2.5 text-sm">
+        </div>
+        <div>
+          <label for="body-weight-input" class="block text-xs font-bold uppercase tracking-wide text-muted mb-1.5">Вага учасника (кг)</label>
+          <input id="body-weight-input" type="number" min="20" max="150" value="55" class="form-control w-full rounded-xl px-3 py-2.5 text-sm">
+        </div>
+      </div>
+      <p id="norm-hint" class="text-xs text-sub mt-3 pt-3 border-t border-theme"></p>
+    </section>
+
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-8 space-y-6">
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="surface-card rounded-2xl p-5 border-t-4 border-t-[#225435]">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-bold text-muted">Загальна вага</span>
+              <span id="weight-status-badge" class="px-2 py-0.5 rounded-full text-xs font-bold badge-theme">—</span>
+            </div>
+            <p id="total-weight-kg" class="text-2xl font-extrabold text-main">0.00 кг</p>
+            <p class="text-xs text-muted mt-1">Норма до: <span id="norm-weight-kg" class="font-bold text-main">0.00 кг</span></p>
+          </div>
+          <div class="surface-card rounded-2xl p-5 border-t-4 border-t-[#d4a017]">
+            <p class="text-xs font-bold text-muted mb-1">Орієнтовний бюджет</p>
+            <p id="total-budget" class="text-2xl font-extrabold text-main">0 грн</p>
+            <p class="text-xs text-muted mt-1">Якщо купувати все з нуля</p>
+          </div>
+          <div class="surface-card rounded-2xl p-5 border-t-4 border-t-[#1d7874]">
+            <p class="text-xs font-bold text-muted mb-1">Прогрес пакування</p>
+            <p id="packed-progress-text" class="text-2xl font-extrabold text-main">0 / 0 (0%)</p>
+            <div class="mt-2 h-2.5 w-full rounded-full surface-soft overflow-hidden">
+              <div id="packed-progress-bar" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="h-3 w-full rounded-full surface-soft overflow-hidden">
+            <div id="weight-progress-bar" class="h-full rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+          <div id="weight-status-box" class="surface-soft rounded-xl p-3.5 text-sm">
+            <p id="weight-status-text">Розраховуємо оптимальну вагу…</p>
+          </div>
+        </div>
+
+        <section class="space-y-4">
+          <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <input id="gear-search" type="search" placeholder="Пошук спорядження…" aria-label="Пошук спорядження"
+              class="form-control w-full sm:w-64 rounded-xl px-3.5 py-2 text-sm">
+            <button id="btn-pack-all" type="button" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold">
+              Позначити / зняти все
+            </button>
+          </div>
+
+          <div id="gear-category-tabs" class="no-print flex flex-wrap gap-2"></div>
+
+          <ul id="gear-list" class="space-y-2.5"></ul>
+          <p id="gear-empty" class="hidden text-center py-8 text-sm text-muted">За вашим фільтром речей не знайдено.</p>
+        </section>
+      </div>
+
+      <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-20">
+        <div class="surface-card rounded-2xl p-5 space-y-4">
+          <h2 class="font-extrabold text-base text-main">Розподіл ваги за категоріями</h2>
+          <div class="relative h-60">
+            <canvas id="weightChart" aria-label="Діаграма розподілу ваги наплічника"></canvas>
+          </div>
+          <div id="category-breakdown" class="space-y-2.5 pt-3 border-t border-theme"></div>
+        </div>
+
+        <div class="no-print surface-card rounded-2xl p-5 border-t-4 border-t-[#d4a017]">
+          <h2 class="font-extrabold text-base text-main mb-1">Додати власну річ</h2>
+          <p class="text-xs text-muted mb-4">Наприклад, гітару, фотоапарат чи додатковий пайок.</p>
+          <form id="custom-item-form" class="space-y-3" novalidate>
+            <div>
+              <label for="custom-name" class="block text-xs font-bold text-sub mb-1">Назва</label>
+              <input id="custom-name" type="text" placeholder="Укулеле / термос" class="form-control w-full rounded-xl px-3 py-2 text-sm">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="custom-weight" class="block text-xs font-bold text-sub mb-1">Вага (грами)</label>
+                <input id="custom-weight" type="number" min="1" max="20000" placeholder="350" class="form-control w-full rounded-xl px-3 py-2 text-sm">
+              </div>
+              <div>
+                <label for="custom-price" class="block text-xs font-bold text-sub mb-1">Ціна (грн)</label>
+                <input id="custom-price" type="number" min="0" max="100000" placeholder="0" class="form-control w-full rounded-xl px-3 py-2 text-sm">
+              </div>
+            </div>
+            <div>
+              <label for="custom-category" class="block text-xs font-bold text-sub mb-1">Категорія</label>
+              <select id="custom-category" class="form-control w-full rounded-xl px-3 py-2 text-sm"></select>
+            </div>
+            <p id="custom-error" class="hidden text-xs font-bold text-red-500" role="alert"></p>
+            <button type="submit" class="btn-gold w-full py-2.5 rounded-xl font-extrabold text-sm">+ Додати в наплічник</button>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer z-10 mt-16">
+    <svg class="block w-full h-10 -mt-10 pointer-events-none" viewBox="0 0 1440 80" preserveAspectRatio="none" style="color: var(--bg-footer);">
+      <path fill="currentColor" d="M0 78 L180 28 L350 62 L520 18 L720 56 L920 14 L1100 54 L1280 26 L1440 60 V80 H0 Z"/>
+    </svg>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p><strong class="text-white">Пластовий наплічник</strong> — навчальний MVP-проєкт (2026).</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="./index.html">Головна</a>
+        <a href="./camps.html">Табори</a>
+        <a href="./safety.html">Безпека</a>
+        <a href="./contacts.html">Контакти</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="./assets/js/bg-decor.js" defer></script>
+  <script src="./assets/js/app.js" defer></script>
+  <script src="./assets/js/builder.js" defer></script>
+</body>
+</html>
